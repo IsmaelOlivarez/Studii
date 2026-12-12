@@ -11,22 +11,15 @@
 
 .floor{margin:14px 22px 10px;aspect-ratio:1/.92;position:relative;
   background:linear-gradient(145deg,#ece4cf,#e3d9bf);border-radius:18px;
-  box-shadow:inset 0 0 0 1.5px var(--line),inset 0 0 38px rgba(var(--shadow),.06);padding:12px}
-.core{position:absolute;left:22%;top:16%;
-  width:32%;height:66%;border-radius:8px;background:repeating-linear-gradient(90deg,#d3c7a8 0 5px,#d9ceb1 5px 10px);
+  box-shadow:inset 0 0 0 1.5px var(--line);padding:12px}
+.core{position:absolute;left:23%;top:15%;
+  width:33%;height:62%;border-radius:8px;background:repeating-linear-gradient(90deg,#d3c7a8 0 5px,#d9ceb1 5px 10px);
   box-shadow:inset 0 0 0 1px rgba(var(--shadow),.1);display:flex;align-items:center;justify-content:center}
 .core span{font-family:var(--font-mono);font-weight:600;font-size:9px;line-height:1.3;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);text-align:center;opacity:.8}
 .nonb{position:absolute;border-radius:7px;background:#e0d6bc;box-shadow:inset 0 0 0 1px rgba(var(--shadow),.08);
   display:flex;align-items:center;justify-content:center;font-family:var(--font-ui);font-weight:600;font-size:8px;line-height:1.2;color:var(--ink-faint);text-align:center;padding:3px}
-/* PMRR west wall — faint vertical shelf lines echo the stacks' drawn material. */
-.west{left:12px;top:16%;width:13%;height:66%;
-  background-image:repeating-linear-gradient(90deg,rgba(var(--shadow),.06) 0 1px,transparent 1px 6px)}
-/* Milstein reading room — a full-width north band with faint desk rows. */
-.northc{left:5%;top:12px;width:91%;height:12%;
-  background-image:repeating-linear-gradient(0deg,rgba(var(--shadow),.05) 0 1px,transparent 1px 9px)}
-/* South entrance band frames the plan and anchors the foot. */
-.southc{left:5%;bottom:12px;width:91%;height:10%;background:#e5dcc4;
-  font-family:var(--font-mono);font-weight:600;font-size:8px;letter-spacing:.1em;text-transform:uppercase}
+.west{left:12px;top:27%;width:13%;height:44%}
+.northc{left:6%;top:12px;width:50%;height:13%}
 .entry{left:50%;bottom:10px;transform:translateX(-50%);width:34%;height:12%;background:none;box-shadow:none;color:var(--ink-faint)}
 
 .room{position:absolute;border-radius:8px;cursor:pointer;padding:6px 7px;
@@ -62,12 +55,12 @@
 
 /* The six bookable rooms sit on the EAST side (where they are in the real plan), laid
    out as a clean uniform 2×3 grid that wraps the east face of the stacks. */
-.r403A{left:59%;top:16%;width:17.5%;height:18%}
-.r404{left:78.5%;top:16%;width:17.5%;height:18%}
-.r405{left:59%;top:40%;width:17.5%;height:18%}
-.r407{left:78.5%;top:40%;width:17.5%;height:18%}
-.r408{left:59%;top:64%;width:17.5%;height:18%}
-.r409A{left:78.5%;top:64%;width:17.5%;height:18%}
+.r403A{left:60.5%;top:8%;width:17%;height:18%}
+.r404{left:80%;top:8%;width:17%;height:18%}
+.r405{left:60.5%;top:32%;width:17%;height:18%}
+.r407{left:80%;top:32%;width:17%;height:18%}
+.r408{left:60.5%;top:56%;width:17%;height:18%}
+.r409A{left:80%;top:56%;width:17%;height:18%}
 
 /* ── Uris: two-tier half-circle schematic ──────────────────────────────── */
 .floorUris{aspect-ratio:1/.9;margin-left:12px;margin-right:12px}

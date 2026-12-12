@@ -45,7 +45,7 @@ const butler: FloorLayout = {
       <div className={`${styles.nonb} ${styles.northc}`}>Milstein Reading Room 403</div>
       <div className={`${styles.nonb} ${styles.west}`}>PMRR 401</div>
       <div className={styles.core}><span>Stacks<br />Core</span></div>
-      <div className={`${styles.nonb} ${styles.southc}`}>▽ Elevators · Entrance</div>
+      <div className={`${styles.nonb} ${styles.entry}`}>▽ Elevators · Entrance</div>
     </>
   ),
   roomProps: (room) => ({ className: styles[`r${room.id}`] }),
