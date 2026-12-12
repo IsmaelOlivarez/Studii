@@ -7,7 +7,11 @@
   aspect-ratio:430 / 932;
   --k:1;
   background:var(--paper);
-  overflow:hidden;display:flex;flex-direction:column;
+  /* `clip`, NOT `hidden`: the 430×932 `.screens` canvas is taller than the scaled frame,
+     and an `overflow:hidden` frame is still a scroll container — so opening a popup (the
+     room sheet) would focus-scroll the whole UI up and leave it there. `clip` clips the
+     same (respecting the rounded corners) without ever becoming scrollable. */
+  overflow:clip;display:flex;flex-direction:column;
   box-shadow:0 40px 90px -20px rgba(var(--shadow),.55), 0 0 0 1px rgba(var(--shadow),.06);
 }
 @media(min-width:480px){
