@@ -285,8 +285,8 @@ export function CampusMap({
 
       {/* NORTH — edge verticals (mirrored L/R). The NW Corner block that used to sit
           at top-left is now the live NoCo hero (Northwest Corner Building). */}
-      <div className={`${B.cb} ${B.v} ${B.lt}`} style={{ left: "1.5%", top: "26%", width: "6%", height: "11%" }}>Chandler</div>
-      <div className={`${B.cb} ${B.v} ${B.lt}`} style={{ left: "1.5%", top: "38%", width: "6%", height: "6%" }}>Math</div>
+      <div className={`${B.cb} ${B.v} ${B.lt}`} style={{ left: "1.5%", top: "26%", width: "6%", height: "6%" }}>Chandler</div>
+      <div className={`${B.cb} ${B.v} ${B.lt}`} style={{ left: "1.5%", top: "33%", width: "6%", height: "11%" }}>Math</div>
       <div className={`${B.cb} ${B.v} ${B.lt}`} style={{ left: "1.5%", top: "45%", width: "6%", height: "10%" }}>Lewisohn</div>
       <div className={`${B.cb} ${B.v} ${B.lt}`} style={{ left: "92.5%", top: "2%", width: "6%", height: "13%" }}>Comp Sci</div>
       <div className={`${B.cb} ${B.v} ${B.lt}`} style={{ left: "92.5%", top: "16.5%", width: "6%", height: "12%" }}>Fairchild</div>
