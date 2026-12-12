@@ -91,7 +91,7 @@ const PLACEMENT: Record<
   // beacon beside the "Live" badge, with the building name as a subtitle under "Lehman".
   lehman: {
     hero: { left: "18%", top: "7%", width: "38%", height: "16%" },
-    ring: { left: "51%", top: "9%" }, // top-right beacon; the "Live" badge moves left (CSS)
+    ring: { left: "37%", top: "23%" }, // bottom-center beacon (pin hanging at the card base)
     motif: "book",
     sub: "International Affairs",
   },
@@ -100,8 +100,8 @@ const PLACEMENT: Record<
   // residence). The count ring beacons the gable peak; book-spines motif; the name wraps in
   // the wide house body below the gable.
   "social-work": {
-    hero: { left: "61%", top: "5%", width: "20%", height: "23%" },
-    ring: { left: "71%", top: "9%" }, // beacon capping the gable peak (clear of W 118th St)
+    hero: { left: "63%", top: "3%", width: "19%", height: "22%" }, // true top-right corner
+    ring: { left: "72.5%", top: "27%" }, // pin hanging below the house, above East Campus
     motif: "book",
   },
   // Milstein — on the BARNARD map, the Milstein Center for Teaching & Learning: a TALL
@@ -369,9 +369,10 @@ export function CampusMap({
       {/* Casa Italiana — a tall, narrow footprint on the Amsterdam side below Lehman. The
           open space to its right is left as bare ground (no recessed court block). */}
       <div className={B.cb} style={{ left: "9.5%", top: "27%", width: "12%", height: "22%" }}>Casa Italiana</div>
-      {/* East Campus residence — a clean rectangular block on the Morningside-Dr side. Kept
-          narrow (right edge pinned to the Drive) so it reads as a slab, not a slab-and-notch. */}
-      <div className={B.cb} style={{ left: "58%", top: "9%", width: "23%", height: "41%" }}>East Campus</div>
+      {/* East Campus residence — a clean rectangular block on the Morningside-Dr side (right
+          edge pinned to the Drive). Sits BELOW the Social Work house, which caps the top-right
+          corner of this column, so its label stays clear of the house + its hanging ring. */}
+      <div className={B.cb} style={{ left: "58%", top: "30%", width: "23%", height: "20%" }}>East Campus</div>
 
       {/* SOUTH block: Jerome Greene Hall (Law School), Wien, Faculty House, President's House
           along the Morningside-Dr corner. The gap between Jerome Greene and Wien is bare ground. */}
