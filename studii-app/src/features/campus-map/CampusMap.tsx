@@ -101,8 +101,8 @@ const PLACEMENT: Record<
   // residence). The count ring beacons the gable peak; book-spines motif; the name wraps in
   // the wide house body below the gable.
   "social-work": {
-    hero: { left: "61%", top: "2%", width: "21%", height: "23%" }, // top-right corner, a touch larger
-    ring: { left: "71.5%", top: "28%" }, // pin hanging at the house base, resting on East Campus
+    hero: { left: "61%", top: "1.5%", width: "21%", height: "21.5%" }, // top-right; bottom (23%) aligns with Lehman's
+    ring: { left: "71.5%", top: "26%" }, // pin hanging at the house base, resting on East Campus
     motif: "book",
     shape: "house",
   },
@@ -226,7 +226,7 @@ export function CampusMap({
                     d="M58.9 12.1 L87.1 37.9 Q96 46 96 58 L96 116 Q96 128 84 128 L16 128 Q4 128 4 116 L4 58 Q4 46 12.9 37.9 L41.1 12.1 Q50 4 58.9 12.1 Z"
                     fill="url(#swHouseFill)"
                     stroke="var(--accent)"
-                    strokeWidth="4"
+                    strokeWidth="3.5"
                     strokeLinejoin="round"
                   />
                 </svg>
@@ -294,11 +294,11 @@ export function CampusMap({
 
       {/* SOUTH (116th St): the Quad residence halls wrap into a U around a green courtyard —
           two arms (Hewitt / Sulzberger) rising from a Brooks + Reid base, all touching, the
-          open top letting the lawn show through. Lighter `.lt` fill marks them as residences. */}
-      <div className={`${B.cb} ${B.lt}`} style={{ left: "11%", top: "72%", width: "15%", height: "14%" }}>Hewitt</div>
-      <div className={`${B.cb} ${B.lt}`} style={{ left: "70%", top: "72%", width: "15%", height: "14%" }}>Sulzberger</div>
-      <div className={`${B.cb} ${B.lt}`} style={{ left: "11%", top: "86%", width: "37%", height: "10%" }}>Brooks</div>
-      <div className={`${B.cb} ${B.lt}`} style={{ left: "48%", top: "86%", width: "37%", height: "10%" }}>Reid</div>
+          open top letting the lawn show through. Same muted `.cb` fill as the rest of campus. */}
+      <div className={B.cb} style={{ left: "11%", top: "72%", width: "15%", height: "14%" }}>Hewitt</div>
+      <div className={B.cb} style={{ left: "70%", top: "72%", width: "15%", height: "14%" }}>Sulzberger</div>
+      <div className={B.cb} style={{ left: "11%", top: "86%", width: "37%", height: "10%" }}>Brooks</div>
+      <div className={B.cb} style={{ left: "48%", top: "86%", width: "37%", height: "10%" }}>Reid</div>
 
       {/* Live library hero: Milstein (Barnard Library), over its left-center footprint. */}
       {renderHeroes(libsByCampus("barnard"))}
