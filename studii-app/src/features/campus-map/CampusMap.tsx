@@ -74,8 +74,8 @@ const PLACEMENT: Record<
   // SHORT (not a full-height tower). Its short name is stacked upright down the slab and
   // the count ring caps the top as a live beacon.
   "science-eng": {
-    hero: { left: "2%", top: "2.5%", width: "10%", height: "14%" }, // its reserved top-left corner slot, clear of Chandler below
-    ring: { left: "15%", top: "11%" }, // tucked into the gap below-right of the slab (between Pupin and Havemeyer)
+    hero: { left: "2.5%", top: "3%", width: "12%", height: "22%" },
+    ring: { left: "17.5%", top: "14%" }, // just right of the slab, vertically centered
     motif: "tower",
     tall: true,
   },
@@ -281,8 +281,8 @@ export function CampusMap({
 
       {/* NORTH — edge verticals (mirrored L/R). The NW Corner block that used to sit
           at top-left is now the live NoCo hero (Northwest Corner Building). */}
-      <div className={`${B.cb} ${B.v} ${B.lt}`} style={{ left: "1.5%", top: "16.5%", width: "6%", height: "12%" }}>Chandler</div>
-      <div className={`${B.cb} ${B.v} ${B.lt}`} style={{ left: "1.5%", top: "31%", width: "6%", height: "12%" }}>Math</div>
+      <div className={`${B.cb} ${B.v} ${B.lt}`} style={{ left: "1.5%", top: "26%", width: "6%", height: "11%" }}>Chandler</div>
+      <div className={`${B.cb} ${B.v} ${B.lt}`} style={{ left: "1.5%", top: "38%", width: "6%", height: "6%" }}>Math</div>
       <div className={`${B.cb} ${B.v} ${B.lt}`} style={{ left: "1.5%", top: "45%", width: "6%", height: "10%" }}>Lewisohn</div>
       <div className={`${B.cb} ${B.v} ${B.lt}`} style={{ left: "92.5%", top: "2%", width: "6%", height: "13%" }}>Comp Sci</div>
       <div className={`${B.cb} ${B.v} ${B.lt}`} style={{ left: "92.5%", top: "16.5%", width: "6%", height: "12%" }}>Fairchild</div>
