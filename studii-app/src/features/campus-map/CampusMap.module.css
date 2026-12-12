@@ -138,10 +138,14 @@
 .east{--bo:color-mix(in srgb,var(--campus-building) 48%,var(--card))} /* opaque hairline for clipped outlines */
 /* show + wrap the footprint labels (same treatment as the Barnard plan) */
 .east .cb{color:var(--ink);white-space:normal;line-height:1.12;font-size:10px;letter-spacing:-.01em;padding:3px 6px}
-/* recessed plaza blocks the footprints sit on → the gaps between them become paved paths */
-.eplaza{position:absolute;z-index:1;border-radius:14px;
-  background:color-mix(in srgb,var(--campus-building) 15%,var(--card));
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--campus-building) 14%,transparent)}
+/* the ground the footprints sit on → the same teal-green quad + faint 26px grid as the
+   Morningside map, so all three campuses share one ground treatment */
+.eplaza{position:absolute;z-index:1;border-radius:14px;overflow:hidden;
+  background:var(--campus-quad);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--campus-building) 12%,transparent)}
+.eplaza::after{content:"";position:absolute;inset:0;opacity:.18;
+  background-image:linear-gradient(var(--campus-ground) 1px,transparent 1px),linear-gradient(90deg,var(--campus-ground) 1px,transparent 1px);
+  background-size:26px 26px}
 /* named streets (W 118th / W 116th) — centered label flanked by hairline rules */
 .street{position:absolute;left:6%;right:6%;z-index:1;display:flex;align-items:center;gap:10px}
 .streetT{top:1.5%}
@@ -158,10 +162,14 @@
 /* avenues here are just the vertical label on the cream margin (no tan band) */
 .barnard .ave{background:none}
 .barnard .aveL,.barnard .aveR{box-shadow:none}
-/* one connected lawn the buildings sit on → the gaps between them become planted paths */
-.blawn{position:absolute;left:8%;top:16%;width:84%;height:80%;border-radius:12px;
-  background:color-mix(in srgb,var(--free) 23%,var(--card));
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--free) 20%,transparent)}
+/* one connected campus ground the buildings sit on → the same teal-green quad + faint 26px
+   grid as the Morningside map, so all three campuses share one ground treatment */
+.blawn{position:absolute;left:8%;top:16%;width:84%;height:80%;border-radius:12px;overflow:hidden;
+  background:var(--campus-quad);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--campus-building) 12%,transparent)}
+.blawn::after{content:"";position:absolute;inset:0;opacity:.18;
+  background-image:linear-gradient(var(--campus-ground) 1px,transparent 1px),linear-gradient(90deg,var(--campus-ground) 1px,transparent 1px);
+  background-size:26px 26px}
 /* Futter Field — a label on the open green (it has no box of its own) */
 .bfield{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;
   text-align:center;font-family:var(--font-ui);font-weight:700;font-size:12px;line-height:1.14;
