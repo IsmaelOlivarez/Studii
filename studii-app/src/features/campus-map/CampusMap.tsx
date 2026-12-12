@@ -64,6 +64,7 @@ const PLACEMENT: Record<
     motif: "pillars" | "dome" | "tower" | "book";
     tall?: boolean;
     sub?: string; // optional small subtitle under the hero name (e.g. the building)
+    shape?: "house"; // render as a rounded SVG "house" silhouette instead of a card
   }
 > = {
   butler: {
@@ -91,7 +92,7 @@ const PLACEMENT: Record<
   // beacon beside the "Live" badge, with the building name as a subtitle under "Lehman".
   lehman: {
     hero: { left: "18%", top: "7%", width: "38%", height: "16%" },
-    ring: { left: "37%", top: "23%" }, // bottom-center beacon (pin hanging at the card base)
+    ring: { left: "37%", top: "29%" }, // bottom-center pin hanging below the card (clear of the subtitle)
     motif: "book",
     sub: "International Affairs",
   },
@@ -103,6 +104,7 @@ const PLACEMENT: Record<
     hero: { left: "63%", top: "3%", width: "19%", height: "22%" }, // true top-right corner
     ring: { left: "72.5%", top: "30%" }, // pin hanging at the house base, resting on East Campus
     motif: "book",
+    shape: "house",
   },
   // Milstein — on the BARNARD map, the Milstein Center for Teaching & Learning: a TALL
   // block in the left-center column (its real spot, below Altschul and above Barnard
@@ -208,6 +210,29 @@ export function CampusMap({
                   <span key={i}>{ch}</span>
                 ))}
               </span>
+            ) : place.shape === "house" ? (
+              // A rounded "house" silhouette (Social Work), drawn as an SVG so the corners
+              // round cleanly and the accent stroke stays even — the clipped-div version
+              // couldn't carry a real border. Just the name sits in the body; the pin rings it.
+              <>
+                <svg className={B.houseSvg} viewBox="0 0 100 132" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="swHouseFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stopColor="#fbf7ec" />
+                      <stop offset="1" stopColor="#f0e7d1" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M58.9 12.1 L87.1 37.9 Q96 46 96 58 L96 116 Q96 128 84 128 L16 128 Q4 128 4 116 L4 58 Q4 46 12.9 37.9 L41.1 12.1 Q50 4 58.9 12.1 Z"
+                    fill="url(#swHouseFill)"
+                    stroke="var(--accent)"
+                    strokeWidth="3"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                {!pending && <span className={B.live}><i />Live</span>}
+                <div className={B.nm}>{library.shortName}</div>
+              </>
             ) : (
               <>
                 {/* Marks this as one of the few LIVE, tappable buildings among the

@@ -227,20 +227,16 @@
    in the cream paper palette; the clip-path cuts the card border + accent ring + shadow, so
    the hairline outline and a soft drop shadow are repainted with drop-shadow filters (a
    stroke). Content sits low (flex-end) in the wide body, clear of the narrow gable. */
-.social-work{clip-path:polygon(0 40%,50% 0,100% 40%,100% 100%,0 100%);
-  border-radius:0;box-shadow:none;background:var(--accent);
-  justify-content:center;padding-top:9%;
+/* Social Work — a rounded "house" hero. The silhouette + its even accent border are drawn by
+   an inline SVG behind the content (a clip-path can't round corners or hold a box-shadow ring);
+   the button itself is just a transparent positioning box. */
+.social-work{background:transparent;box-shadow:none;border-radius:0;
+  justify-content:center;padding-top:6%}
+.houseSvg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;
   filter:drop-shadow(0 5px 6px rgba(var(--shadow),.3))}
-/* a cream house inset by the border width repaints the fill on top of the solid-accent base,
-   leaving an even accent outline — the clipped equivalent of the other heroes' 2.5px ring */
-.social-work::before{content:"";position:absolute;inset:2.5px;z-index:-1;
-  clip-path:polygon(0 40%,50% 0,100% 40%,100% 100%,0 100%);
-  background:linear-gradient(160deg,#fbf7ec,#f0e7d1)}
-/* the narrow gable can't hold the book motif too — the name alone fills the body cleanly */
-.social-work .book{display:none}
+/* just the name fills the body below the gable; the ring pins the base */
 .east .social-work .nm{font-size:13px;line-height:1.08}
-/* the "Live" badge rides just under the gable, centered above the name */
-.east .social-work .live{top:42%;left:50%;right:auto;transform:translateX(-50%)}
+.east .social-work .live{top:29%;left:50%;right:auto;transform:translateX(-50%)}
 /* small building subtitle under a hero name (e.g. Lehman → "International Affairs") */
 .sub{font-family:var(--font-mono);font-weight:600;font-size:7px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);opacity:.8;margin-top:1px}
 /* "Live" badge — distinguishes the few tappable, data-backed buildings from scenery. */
