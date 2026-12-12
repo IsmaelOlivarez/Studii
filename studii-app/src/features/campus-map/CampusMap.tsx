@@ -231,7 +231,12 @@ export function CampusMap({
                   />
                 </svg>
                 {!pending && <span className={B.live}><i />Live</span>}
-                <div className={B.nm}>{library.shortName}</div>
+                {/* stacked — one word per line, centered in the house body */}
+                <div className={B.nm}>
+                  {library.shortName.split(" ").map((w, i) => (
+                    <span key={i} className={B.nmLine}>{w}</span>
+                  ))}
+                </div>
               </>
             ) : (
               <>
