@@ -101,8 +101,8 @@ const PLACEMENT: Record<
   // residence). The count ring beacons the gable peak; book-spines motif; the name wraps in
   // the wide house body below the gable.
   "social-work": {
-    hero: { left: "63%", top: "3%", width: "19%", height: "22%" }, // true top-right corner
-    ring: { left: "72.5%", top: "30%" }, // pin hanging at the house base, resting on East Campus
+    hero: { left: "63%", top: "3%", width: "19%", height: "20%" }, // top-right corner; bottom (23%) aligns with Lehman's
+    ring: { left: "72.5%", top: "28%" }, // pin hanging at the house base, resting on East Campus
     motif: "book",
     shape: "house",
   },
@@ -279,10 +279,8 @@ export function CampusMap({
       {/* One connected campus lawn the buildings sit on (gaps read as planted paths). */}
       <div className={B.blawn} />
 
-      {/* NORTH (120th St): Milbank wraps the top, bracketing the central quad — the green
-          `.bquad` courtyard shows through its bottom-center notch (revealed by the clip-path). */}
-      <div className={B.bquad} style={{ left: "34%", top: "9%", width: "31%", height: "8%" }} />
-      <div className={`${B.cb} ${B.milbank}`} style={{ left: "10%", top: "2%", width: "79%", height: "13%" }}>Milbank Hall</div>
+      {/* NORTH (120th St): Milbank — a plain rounded block spanning the top of campus. */}
+      <div className={B.cb} style={{ left: "10%", top: "2%", width: "79%", height: "13%" }}>Milbank Hall</div>
 
       {/* MIDDLE: Altschul (left column) + the angular Diana Center (Broadway side). */}
       <div className={B.cb} style={{ left: "11%", top: "23%", width: "28%", height: "13%" }}>Altschul Hall</div>
@@ -294,14 +292,13 @@ export function CampusMap({
       {/* CENTER-LEFT: Barnard Hall directly below Milstein (the live hero, drawn last). */}
       <div className={B.cb} style={{ left: "11%", top: "59%", width: "28%", height: "12%" }}>Barnard Hall</div>
 
-      {/* SOUTH (116th St): Sulzberger labeled on the Broadway side; the residence squares
-          are blank blue footprints with the green lawn showing between them. */}
-      <div className={B.cb} style={{ left: "49%", top: "72%", width: "36%", height: "9%" }}>Sulzberger Hall</div>
-      <div className={`${B.cb} ${B.lt}`} style={{ left: "11%", top: "73%", width: "13%", height: "10%" }} />
-      <div className={`${B.cb} ${B.lt}`} style={{ left: "26%", top: "73%", width: "13%", height: "10%" }} />
-      <div className={`${B.cb} ${B.lt}`} style={{ left: "11%", top: "85%", width: "13%", height: "11%" }} />
-      <div className={`${B.cb} ${B.lt}`} style={{ left: "47%", top: "85%", width: "16%", height: "11%" }} />
-      <div className={`${B.cb} ${B.lt}`} style={{ left: "65%", top: "85%", width: "20%", height: "11%" }} />
+      {/* SOUTH (116th St): the Quad residence halls wrap into a U around a green courtyard —
+          two arms (Hewitt / Sulzberger) rising from a Brooks + Reid base, all touching, the
+          open top letting the lawn show through. Lighter `.lt` fill marks them as residences. */}
+      <div className={`${B.cb} ${B.lt}`} style={{ left: "11%", top: "72%", width: "15%", height: "14%" }}>Hewitt</div>
+      <div className={`${B.cb} ${B.lt}`} style={{ left: "70%", top: "72%", width: "15%", height: "14%" }}>Sulzberger</div>
+      <div className={`${B.cb} ${B.lt}`} style={{ left: "11%", top: "86%", width: "37%", height: "10%" }}>Brooks</div>
+      <div className={`${B.cb} ${B.lt}`} style={{ left: "48%", top: "86%", width: "37%", height: "10%" }}>Reid</div>
 
       {/* Live library hero: Milstein (Barnard Library), over its left-center footprint. */}
       {renderHeroes(libsByCampus("barnard"))}
