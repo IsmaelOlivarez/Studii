@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./StudiiApp.module.css";
 import { CampusMap } from "@/features/campus-map/CampusMap";
 import { FloorPlan } from "@/features/floor-plan/FloorPlan";
@@ -144,6 +144,23 @@ export function StudiiApp() {
   ]
     .sort()
     .slice(0, 5);
+
+  // Uniform scale-to-fit: the whole UI is authored at a fixed 430×932 canvas, and we scale
+  // it as one unit to fill the device frame so every element (header, date picker, time
+  // bar, map, cards) resizes together — not just the map. `--k` = min(frameW/430, frameH/932).
+  const deviceRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = deviceRef.current;
+    if (!el) return;
+    const apply = () => {
+      const k = Math.min(el.clientWidth / 430, el.clientHeight / 932);
+      el.style.setProperty("--k", k > 0 ? String(k) : "1");
+    };
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [dateKeys.length === 0]);
 
   // Nothing has loaded yet (no snapshot at all) → an on-brand loader instead of a blank
   // device frame, so first paint always shows the app is doing something.
