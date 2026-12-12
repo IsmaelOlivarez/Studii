@@ -101,8 +101,8 @@ const PLACEMENT: Record<
   // residence). The count ring beacons the gable peak; book-spines motif; the name wraps in
   // the wide house body below the gable.
   "social-work": {
-    hero: { left: "63%", top: "3%", width: "19%", height: "20%" }, // top-right corner; bottom (23%) aligns with Lehman's
-    ring: { left: "72.5%", top: "26%" }, // pin hanging at the house base, resting on East Campus
+    hero: { left: "61%", top: "2%", width: "21%", height: "23%" }, // top-right corner, a touch larger
+    ring: { left: "71.5%", top: "28%" }, // pin hanging at the house base, resting on East Campus
     motif: "book",
     shape: "house",
   },
