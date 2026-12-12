@@ -298,8 +298,6 @@ export function CampusMap({
       <div className={B.cb} style={{ left: "39%", top: "1.5%", width: "22%", height: "9%" }}>Schapiro</div>
       <div className={B.cb} style={{ left: "71%", top: "1.5%", width: "18%", height: "6.5%" }}>Mudd</div>
 
-      {/* NORTH — University Hall (Uris sits just below it, as a live hero) */}
-      <div className={`${B.cb} ${B.lt}`} style={{ left: "38%", top: "11%", width: "24%", height: "8%" }}>University Hall</div>
 
       {/* NORTH — Havemeyer | · | Schermerhorn (mirrored) */}
       <div className={B.cb} style={{ left: "11%", top: "19%", width: "16%", height: "11%" }}>Havemeyer</div>
@@ -361,19 +359,16 @@ export function CampusMap({
       {/* The Law Bridge (Revson Plaza) decking across Amsterdam on the west edge. */}
       <div className={B.bridge} style={{ left: "0%", top: "64%", width: "13%", height: "4.5%" }}><span>Law Bridge</span></div>
 
-      {/* Casa Italiana — a tall, narrow footprint on the Amsterdam side below Lehman. */}
+      {/* Casa Italiana — a tall, narrow footprint on the Amsterdam side below Lehman. The
+          open space to its right is left as bare ground (no recessed court block). */}
       <div className={B.cb} style={{ left: "9.5%", top: "27%", width: "12%", height: "22%" }}>Casa Italiana</div>
-      {/* A recessed open plaza (not a building) center-left — left unlabeled, like a lawn. */}
-      <div className={B.court} style={{ left: "23.5%", top: "28%", width: "18%", height: "20%" }} />
       {/* East Campus residence — a clean rectangular block on the Morningside-Dr side. Kept
           narrow (right edge pinned to the Drive) so it reads as a slab, not a slab-and-notch. */}
       <div className={B.cb} style={{ left: "58%", top: "9%", width: "23%", height: "41%" }}>East Campus</div>
 
-      {/* SOUTH block: Jerome Greene Hall (Law School), Wien + its open court, Faculty House,
-          President's House along the Morningside-Dr corner. */}
+      {/* SOUTH block: Jerome Greene Hall (Law School), Wien, Faculty House, President's House
+          along the Morningside-Dr corner. The gap between Jerome Greene and Wien is bare ground. */}
       <div className={B.cb} style={{ left: "12%", top: "54%", width: "25%", height: "27%" }}>Jerome Greene Hall</div>
-      {/* A recessed open court (not a building) — left unlabeled. */}
-      <div className={B.court} style={{ left: "39%", top: "54%", width: "11%", height: "26%" }} />
       <div className={B.cb} style={{ left: "51%", top: "54%", width: "13%", height: "27%" }}>Wien</div>
       <div className={B.cb} style={{ left: "66%", top: "54%", width: "15%", height: "11%" }}>Faculty House</div>
       <div className={B.cb} style={{ left: "66%", top: "69%", width: "15%", height: "12%" }}>President&rsquo;s House</div>
