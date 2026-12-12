@@ -92,7 +92,7 @@ const PLACEMENT: Record<
   // beacon beside the "Live" badge, with the building name as a subtitle under "Lehman".
   lehman: {
     hero: { left: "18%", top: "7%", width: "38%", height: "16%" },
-    ring: { left: "37%", top: "29%" }, // bottom-center pin hanging below the card (clear of the subtitle)
+    ring: { left: "37%", top: "27%" }, // bottom-center pin hanging below the card (clear of the subtitle)
     motif: "book",
     sub: "International Affairs",
   },
@@ -102,7 +102,7 @@ const PLACEMENT: Record<
   // the wide house body below the gable.
   "social-work": {
     hero: { left: "63%", top: "3%", width: "19%", height: "20%" }, // top-right corner; bottom (23%) aligns with Lehman's
-    ring: { left: "72.5%", top: "28%" }, // pin hanging at the house base, resting on East Campus
+    ring: { left: "72.5%", top: "26%" }, // pin hanging at the house base, resting on East Campus
     motif: "book",
     shape: "house",
   },
@@ -226,7 +226,7 @@ export function CampusMap({
                     d="M58.9 12.1 L87.1 37.9 Q96 46 96 58 L96 116 Q96 128 84 128 L16 128 Q4 128 4 116 L4 58 Q4 46 12.9 37.9 L41.1 12.1 Q50 4 58.9 12.1 Z"
                     fill="url(#swHouseFill)"
                     stroke="var(--accent)"
-                    strokeWidth="3"
+                    strokeWidth="5"
                     strokeLinejoin="round"
                   />
                 </svg>
