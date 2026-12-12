@@ -1,12 +1,18 @@
 .device{
   position:relative;
-  width:100%;max-width:430px;height:100dvh;max-height:932px;
+  /* Keep the phone's 430×932 aspect ratio and size the frame to fit the viewport, then
+     scale the whole UI inside it as one unit (`--k`, set from JS) — so every element
+     (header, date picker, time bar, map, cards) resizes together, not just the map. */
+  width:min(100vw, 430px, calc(100dvh * 430 / 932));
+  aspect-ratio:430 / 932;
+  --k:1;
   background:var(--paper);
   overflow:hidden;display:flex;flex-direction:column;
   box-shadow:0 40px 90px -20px rgba(var(--shadow),.55), 0 0 0 1px rgba(var(--shadow),.06);
 }
 @media(min-width:480px){
-  .device{height:92dvh;border-radius:44px;border:10px solid #16130d;
+  .device{width:min(100vw, 430px, calc(92dvh * 430 / 932));
+    border-radius:44px;border:10px solid #16130d;
     box-shadow:0 50px 100px -25px rgba(0,0,0,.6), 0 0 0 11px #2a251c, inset 0 0 0 2px rgba(255,255,255,.04)}
 }
 /* paper grain */
@@ -31,7 +37,11 @@
 /* `overflow:clip` (not `hidden`) on the screen stack so none of these is a scroll
    container — otherwise focusing a control low on the map screen lets the browser scroll
    the brand/header off the top. The detail screen keeps its own `.scroll` region. */
-.screens{position:relative;flex:1 1 auto;overflow:clip}
+/* The fixed 430×932 design canvas, scaled as one unit to fill the device frame (--k is
+   min(frameW/430, frameH/932), set from JS). transform-origin top-left so the scaled
+   canvas sits flush in the frame; the frame's overflow:hidden clips the reserved tail. */
+.screens{position:relative;flex:0 0 auto;width:430px;height:932px;overflow:clip;
+  transform:scale(var(--k,1));transform-origin:top left}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow:clip;
   transition:transform .46s cubic-bezier(.76,0,.24,1), opacity .3s ease, filter .4s ease}
 .mapScreen{transform:translateX(0)}
