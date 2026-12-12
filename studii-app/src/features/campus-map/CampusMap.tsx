@@ -74,8 +74,8 @@ const PLACEMENT: Record<
   // SHORT (not a full-height tower). Its short name is stacked upright down the slab and
   // the count ring caps the top as a live beacon.
   "science-eng": {
-    hero: { left: "2.5%", top: "3%", width: "12%", height: "22%" },
-    ring: { left: "17.5%", top: "14%" }, // just right of the slab, vertically centered
+    hero: { left: "2%", top: "2.5%", width: "10%", height: "14%" }, // its reserved top-left corner slot, clear of Chandler below
+    ring: { left: "15%", top: "11%" }, // tucked into the gap below-right of the slab (between Pupin and Havemeyer)
     motif: "tower",
     tall: true,
   },
