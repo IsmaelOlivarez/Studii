@@ -151,13 +151,6 @@
   font-family:var(--font-ui);font-weight:600;font-size:10px;line-height:1.12;letter-spacing:-.01em;
   color:var(--ink-soft);padding:3px 6px}
 /* East Campus residence — a notched silhouette (its NW corner steps down below Lehman). */
-.ecblock{clip-path:polygon(0 38%,55% 38%,55% 0,100% 0,100% 100%,0 100%)}
-/* the clip-path cuts the inset hairline, so paint the outline with a drop-shadow halo.
-   Pad the label off the right third so it centers in the main mass, clear of the inset. */
-.east .ecblock{box-shadow:none;padding-right:18%;
-  filter:drop-shadow(1px 0 0 var(--bo)) drop-shadow(-1px 0 0 var(--bo))
-         drop-shadow(0 1px 0 var(--bo)) drop-shadow(0 -1px 0 var(--bo))
-         drop-shadow(0 2px 2px rgba(var(--shadow),.16))}
 /* named streets (W 118th / W 116th) — centered label flanked by hairline rules */
 .street{position:absolute;left:6%;right:6%;z-index:1;display:flex;align-items:center;gap:10px}
 .streetT{top:1.5%}

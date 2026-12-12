@@ -85,13 +85,13 @@ const PLACEMENT: Record<
     motif: "tower",
     tall: true,
   },
-  // Lehman — on the EAST CAMPUS map, the International Affairs Building (SIPA) in the
-  // top-left of the 116th–118th superblock, where the Social Sciences Library sits. A wide
-  // hero holding the NW corner (matching the real campus plan); ring as a top-right beacon
-  // beside the "Live" badge, with the building name as a subtitle under "Lehman".
+  // Lehman — on the EAST CAMPUS map, the International Affairs Building (SIPA), where the
+  // Social Sciences Library sits. Pulled toward the center of the top strip (beside the
+  // narrowed East Campus slab) rather than jammed in the NW corner; ring as a top-right
+  // beacon beside the "Live" badge, with the building name as a subtitle under "Lehman".
   lehman: {
-    hero: { left: "9%", top: "8%", width: "43%", height: "16%" },
-    ring: { left: "46%", top: "10.5%" }, // top-right beacon; the "Live" badge moves left (CSS)
+    hero: { left: "18%", top: "7%", width: "38%", height: "16%" },
+    ring: { left: "53%", top: "9%" }, // top-right beacon; the "Live" badge moves left (CSS)
     motif: "book",
     sub: "International Affairs",
   },
@@ -363,17 +363,17 @@ export function CampusMap({
 
       {/* Casa Italiana — a tall, narrow footprint on the Amsterdam side below Lehman. */}
       <div className={B.cb} style={{ left: "9.5%", top: "27%", width: "12%", height: "22%" }}>Casa Italiana</div>
-      {/* Ancell Plaza — a recessed open plaza (not a building), center-left. */}
-      <div className={B.court} style={{ left: "23.5%", top: "28%", width: "18%", height: "20%" }}>Ancell Plaza</div>
-      {/* East Campus residence — the big notched block on the Morningside-Dr side, with a
-          recessed courtyard inset cut into its east face. */}
-      <div className={`${B.cb} ${B.ecblock}`} style={{ left: "44%", top: "10%", width: "37%", height: "40%" }}>East Campus</div>
-      <div className={B.court} style={{ left: "70%", top: "26%", width: "9%", height: "17%", zIndex: 5 }} />
+      {/* A recessed open plaza (not a building) center-left — left unlabeled, like a lawn. */}
+      <div className={B.court} style={{ left: "23.5%", top: "28%", width: "18%", height: "20%" }} />
+      {/* East Campus residence — a clean rectangular block on the Morningside-Dr side. Kept
+          narrow (right edge pinned to the Drive) so it reads as a slab, not a slab-and-notch. */}
+      <div className={B.cb} style={{ left: "58%", top: "9%", width: "23%", height: "41%" }}>East Campus</div>
 
-      {/* SOUTH block: Jerome Greene Hall (Law School), Wien + its courtyard, Faculty House,
+      {/* SOUTH block: Jerome Greene Hall (Law School), Wien + its open court, Faculty House,
           President's House along the Morningside-Dr corner. */}
       <div className={B.cb} style={{ left: "12%", top: "54%", width: "25%", height: "27%" }}>Jerome Greene Hall</div>
-      <div className={B.court} style={{ left: "39%", top: "54%", width: "11%", height: "26%" }}>Wien Courtyard</div>
+      {/* A recessed open court (not a building) — left unlabeled. */}
+      <div className={B.court} style={{ left: "39%", top: "54%", width: "11%", height: "26%" }} />
       <div className={B.cb} style={{ left: "51%", top: "54%", width: "13%", height: "27%" }}>Wien</div>
       <div className={B.cb} style={{ left: "66%", top: "54%", width: "15%", height: "11%" }}>Faculty House</div>
       <div className={B.cb} style={{ left: "66%", top: "69%", width: "15%", height: "12%" }}>President&rsquo;s House</div>
