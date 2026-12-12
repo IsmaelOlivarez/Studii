@@ -101,7 +101,7 @@ const PLACEMENT: Record<
   // the wide house body below the gable.
   "social-work": {
     hero: { left: "63%", top: "3%", width: "19%", height: "22%" }, // true top-right corner
-    ring: { left: "72.5%", top: "27%" }, // pin hanging below the house, above East Campus
+    ring: { left: "72.5%", top: "30%" }, // pin hanging at the house base, resting on East Campus
     motif: "book",
   },
   // Milstein — on the BARNARD map, the Milstein Center for Teaching & Learning: a TALL
