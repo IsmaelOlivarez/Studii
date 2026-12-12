@@ -58,7 +58,13 @@ function statusOf(free: number, total: number): { cls: string; color: string; wo
 // campus — with a glass-tower motif echoing the modern NWC building.
 const PLACEMENT: Record<
   string,
-  { hero: React.CSSProperties; ring: React.CSSProperties; motif: "pillars" | "dome" | "tower" | "book"; tall?: boolean }
+  {
+    hero: React.CSSProperties;
+    ring: React.CSSProperties;
+    motif: "pillars" | "dome" | "tower" | "book";
+    tall?: boolean;
+    sub?: string; // optional small subtitle under the hero name (e.g. the building)
+  }
 > = {
   butler: {
     hero: { left: "28%", top: "85%", width: "44%", height: "14%" },
@@ -79,22 +85,18 @@ const PLACEMENT: Record<
     motif: "tower",
     tall: true,
   },
-  // Lehman — on the EAST CAMPUS map, the big central-north International Affairs Building
-  // (SIPA), where the Social Sciences Library actually sits. Ring caps the top-center as a
-  // beacon, echoing the real map pin at the top of the building; book-spines motif.
+  // Lehman — on the EAST CAMPUS map, the International Affairs Building (SIPA) in the
+  // top-left of the 116th–118th superblock, where the Social Sciences Library sits. A wide
+  // hero holding the NW corner (matching the real campus plan); ring as a top-right beacon
+  // beside the "Live" badge, with the building name as a subtitle under "Lehman".
   lehman: {
-    hero: { left: "13%", top: "18%", width: "42%", height: "20%" },
-    ring: { left: "34%", top: "18.5%" },
+    hero: { left: "9%", top: "8%", width: "43%", height: "16%" },
+    ring: { left: "46%", top: "10.5%" }, // top-right beacon; the "Live" badge moves left (CSS)
     motif: "book",
+    sub: "International Affairs",
   },
-  // Social Work (CSSW) — on the EAST CAMPUS map, stacked just NORTH of SIPA/Lehman on the
-  // Amsterdam side (its real spot at 121st–122nd, north of SIPA at 118th). A compact book-
-  // motif hero capping the top strip; ring top-center as the live beacon.
-  "social-work": {
-    hero: { left: "13%", top: "2%", width: "30%", height: "12%" },
-    ring: { left: "26.5%", top: "2.5%" },
-    motif: "book",
-  },
+  // Social Work (CSSW) is at 121st–122nd — NORTH of this 116th–118th frame — so it has no
+  // placement on the East Campus plan for now (its hero + card are omitted here).
   // Milstein — on the BARNARD map, the Milstein Center for Teaching & Learning: a TALL
   // block in the left-center column (its real spot, below Altschul and above Barnard
   // Hall), with Futter Field alongside it on the Broadway side. Ring caps the top-center
@@ -217,6 +219,8 @@ export function CampusMap({
                 {/* A long name won't fit the small tile, so a library shows its short
                     name when the full one is long. */}
                 <div className={B.nm}>{library.name.length > 16 ? library.shortName : library.name}</div>
+                {/* Optional building subtitle (e.g. Lehman → "International Affairs"). */}
+                {place.sub && <div className={B.sub}>{place.sub}</div>}
               </>
             )}
           </button>
@@ -333,39 +337,48 @@ export function CampusMap({
     </div>
   );
 
-  // East Campus: the superblock EAST of Amsterdam Ave, drawn from the real Google-map
-  // layout. Framed by Amsterdam Ave (west) and Morningside Drive (east), with Morningside
-  // Park's green fronting the Drive. The International Affairs Building (SIPA) is the big
-  // central-north block — Lehman Social Sciences Library lives there, so it's the live
-  // hero. Below/east of it is the East Campus residence, with Faculty House + Wien Hall
-  // to the south, Butler Hall on the Morningside-Dr corner, and the Law School (Jerome
-  // Greene Hall) at the south. The Law Bridge (Revson Plaza) decks across Amsterdam.
+  // East Campus: the real 116th–118th superblock EAST of Amsterdam Ave, drawn to match the
+  // campus plan. Framed by W 118th / W 116th Streets (N/S) and Amsterdam Ave / Morningside
+  // Drive (W/E), with Morningside Park's green beyond the Drive. The footprints sit on two
+  // recessed plaza blocks so the gaps between them read as paved paths. Lehman (SIPA /
+  // International Affairs) is the lone live hero, holding the NW corner. Keeps the shared
+  // muted paper theme (base `.cb`, labels shown like Barnard) — only the layout is bespoke.
+  // Scoped under `.east` so the other maps stay untouched.
   const eastMap = (
-    <div className={B.mapWrap}>
-      {/* Amsterdam Ave (west) + Morningside Dr (east), with the park beyond the Drive. */}
+    <div className={`${B.mapWrap} ${B.east}`}>
+      {/* Named streets (N/S) + avenues (W/E), with the park beyond Morningside Dr. */}
+      <div className={`${B.street} ${B.streetT}`}><i /><span>W 118th St</span><i /></div>
+      <div className={`${B.street} ${B.streetB}`}><i /><span>W 116th St</span><i /></div>
       <div className={`${B.ave} ${B.aveL}`}><span>Amsterdam Ave</span></div>
-      <div className={`${B.ave} ${B.aveR}`} style={{ right: "11%" }}><span>Morningside Dr</span></div>
-      <div className={`${B.zone} ${B.park}`} style={{ left: "auto", right: "0", width: "11%", top: 0, bottom: 0, height: "auto", borderRadius: 0 }}><span>Morningside Park</span></div>
+      <div className={`${B.ave} ${B.aveR}`} style={{ right: "9%" }}><span>Morningside Dr</span></div>
+      <div className={`${B.zone} ${B.park}`} style={{ left: "auto", right: "0", width: "9%", top: 0, bottom: 0, height: "auto", borderRadius: 0 }}><span>Morningside Park</span></div>
 
-      {/* The Law Bridge (Revson Plaza) decking across Amsterdam at the SIPA/Law level. */}
-      <div className={B.bridge} style={{ left: "0%", top: "42%", width: "14%", height: "5.5%" }}><span>Law Bridge</span></div>
+      {/* Two recessed plaza blocks the footprints sit on (gaps become paved paths). Kept
+          inside the Morningside-Dr avenue (right ~83%) so its label stays clear. */}
+      <div className={B.eplaza} style={{ left: "8%", top: "7%", width: "74%", height: "43%" }} />
+      <div className={B.eplaza} style={{ left: "8%", top: "52%", width: "74%", height: "41%" }} />
 
-      {/* Revson Plaza / the East Campus courtyard hardscape at the core. */}
-      <div className={`${B.zone} ${B.plaza}`} style={{ left: "20%", top: "40%", width: "20%", height: "15%", borderRadius: "6px" }} />
+      {/* The Law Bridge (Revson Plaza) decking across Amsterdam on the west edge. */}
+      <div className={B.bridge} style={{ left: "0%", top: "64%", width: "13%", height: "4.5%" }}><span>Law Bridge</span></div>
 
-      {/* NE corner on Morningside Dr: Butler Hall (a residential tower). */}
-      <div className={`${B.cb} ${B.lt}`} style={{ left: "60%", top: "9%", width: "17%", height: "15%" }}>Butler Hall</div>
+      {/* Casa Italiana — a tall, narrow footprint on the Amsterdam side below Lehman. */}
+      <div className={B.cb} style={{ left: "9.5%", top: "27%", width: "12%", height: "22%" }}>Casa Italiana</div>
+      {/* Ancell Plaza — a recessed open plaza (not a building), center-left. */}
+      <div className={B.court} style={{ left: "23.5%", top: "28%", width: "18%", height: "20%" }}>Ancell Plaza</div>
+      {/* East Campus residence — the big notched block on the Morningside-Dr side, with a
+          recessed courtyard inset cut into its east face. */}
+      <div className={`${B.cb} ${B.ecblock}`} style={{ left: "44%", top: "10%", width: "37%", height: "40%" }}>East Campus</div>
+      <div className={B.court} style={{ left: "70%", top: "26%", width: "9%", height: "17%", zIndex: 5 }} />
 
-      {/* CENTER: East Campus residence (below/east of International Affairs). */}
-      <div className={B.cb} style={{ left: "42%", top: "40%", width: "26%", height: "18%" }}>East Campus</div>
+      {/* SOUTH block: Jerome Greene Hall (Law School), Wien + its courtyard, Faculty House,
+          President's House along the Morningside-Dr corner. */}
+      <div className={B.cb} style={{ left: "12%", top: "54%", width: "25%", height: "27%" }}>Jerome Greene Hall</div>
+      <div className={B.court} style={{ left: "39%", top: "54%", width: "11%", height: "26%" }}>Wien Courtyard</div>
+      <div className={B.cb} style={{ left: "51%", top: "54%", width: "13%", height: "27%" }}>Wien</div>
+      <div className={B.cb} style={{ left: "66%", top: "54%", width: "15%", height: "11%" }}>Faculty House</div>
+      <div className={B.cb} style={{ left: "66%", top: "69%", width: "15%", height: "12%" }}>President&rsquo;s House</div>
 
-      {/* SOUTH: Faculty House + Wien Hall; the Law School (Jerome Greene Hall) along 116th. */}
-      <div className={B.cb} style={{ left: "44%", top: "64%", width: "20%", height: "12%" }}>Faculty House</div>
-      <div className={`${B.cb} ${B.lt}`} style={{ left: "13%", top: "60%", width: "22%", height: "12%" }}>Wien Hall</div>
-      <div className={B.cb} style={{ left: "13%", top: "80%", width: "34%", height: "14%" }}>Jerome Greene Hall</div>
-
-      {/* Live library hero: Lehman, in the International Affairs Building (big central-north
-          block — see the PLACEMENT.lehman footprint). */}
+      {/* Live library hero: Lehman (International Affairs / SIPA), NW corner. */}
       {renderHeroes(libsByCampus("east-campus"))}
     </div>
   );
@@ -426,7 +439,11 @@ export function CampusMap({
         );
       })
     );
-  const cards = CAMPUSES.map((c) => renderCards(libsByCampus(c)));
+  // A library only cards on a panel if it has a map placement (hero). Social Work has no
+  // East-Campus placement for now, so it drops out of the panel entirely — matching the plan.
+  const cards = CAMPUSES.map((c) =>
+    renderCards(libsByCampus(c).filter((l) => PLACEMENT[l.library.slug])),
+  );
 
   return (
     <>

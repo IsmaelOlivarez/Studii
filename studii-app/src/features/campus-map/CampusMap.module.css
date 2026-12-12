@@ -132,6 +132,40 @@
 .bridge span{font-family:var(--font-mono);font-weight:700;font-size:6px;line-height:1;
   letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
 
+/* ── East Campus: the real 116th–118th superblock, drawn as labeled muted footprints on
+   two recessed plaza blocks, framed by named streets + avenues. Keeps the shared paper
+   theme (base `.cb`) — only the LAYOUT is bespoke. Scoped under `.east`. ── */
+.east{--bo:color-mix(in srgb,var(--campus-building) 48%,var(--card))} /* opaque hairline for clipped outlines */
+/* show + wrap the footprint labels (same treatment as the Barnard plan) */
+.east .cb{color:var(--ink);white-space:normal;line-height:1.12;font-size:10px;letter-spacing:-.01em;padding:3px 6px}
+/* recessed plaza blocks the footprints sit on → the gaps between them become paved paths */
+.eplaza{position:absolute;z-index:1;border-radius:14px;
+  background:color-mix(in srgb,var(--campus-building) 7%,var(--card));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--campus-building) 10%,transparent)}
+/* recessed open spaces (Ancell Plaza, Wien Courtyard, the East Campus courtyard inset):
+   paved cream set INTO the ground, with a quiet muted label — not a raised mass */
+.court{position:absolute;z-index:2;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(160deg,#ece5d6,#e0d8c6);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--campus-building) 14%,transparent);
+  font-family:var(--font-ui);font-weight:600;font-size:10px;line-height:1.12;letter-spacing:-.01em;
+  color:var(--ink-soft);padding:3px 6px}
+/* East Campus residence — a notched silhouette (its NW corner steps down below Lehman). */
+.ecblock{clip-path:polygon(0 38%,55% 38%,55% 0,100% 0,100% 100%,0 100%)}
+/* the clip-path cuts the inset hairline, so paint the outline with a drop-shadow halo.
+   Pad the label off the right third so it centers in the main mass, clear of the inset. */
+.east .ecblock{box-shadow:none;padding-right:18%;
+  filter:drop-shadow(1px 0 0 var(--bo)) drop-shadow(-1px 0 0 var(--bo))
+         drop-shadow(0 1px 0 var(--bo)) drop-shadow(0 -1px 0 var(--bo))
+         drop-shadow(0 2px 2px rgba(var(--shadow),.16))}
+/* named streets (W 118th / W 116th) — centered label flanked by hairline rules */
+.street{position:absolute;left:6%;right:6%;z-index:1;display:flex;align-items:center;gap:10px}
+.streetT{top:1.5%}
+.streetB{bottom:1.5%}
+.street i{flex:1;height:1px;background:color-mix(in srgb,var(--campus-building) 22%,transparent)}
+.street span{font-family:var(--font-mono);font-weight:700;font-size:8px;line-height:1;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint)}
+
 /* ── Barnard: a legible PLAN — labeled footprints on a connected green campus lawn.
    Footprints keep the SAME muted fill + hairline as the CU (Morningside) map (base
    `.cb`/`.lt`); the only Barnard difference is that labels are shown and wrap. Scoped
@@ -187,6 +221,9 @@
 .lehman{border-radius:9px}
 /* Milstein: the Barnard Library — a softly-rounded tile matching the campus footprints */
 .milstein{border-radius:9px}
+/* Lehman's ring is a top-right beacon, so its "Live" badge sits top-LEFT instead (mirrors
+   the reference plan's "● Live … 0" row), clear of both the ring and the book motif. */
+.east .lehman .live{right:auto;left:8px}
 /* book-spines motif for Lehman — a little shelf of books, the last one leaning */
 .book{display:flex;align-items:flex-end;gap:2px;margin-bottom:1px}
 .book i{width:3px;height:12px;background:var(--accent);opacity:.5;border-radius:1px 1px 0 0}
@@ -202,7 +239,8 @@
 /* Short name stacked UPRIGHT down the slab — each letter its own line, facing the viewer. */
 .nmV{display:flex;flex-direction:column;align-items:center;gap:0;
   font-family:var(--font-display);font-weight:600;font-size:15px;line-height:1.04;color:var(--ink)}
-.sub{font-family:var(--font-mono);font-weight:600;font-size:7px;line-height:1;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+/* small building subtitle under a hero name (e.g. Lehman → "International Affairs") */
+.sub{font-family:var(--font-mono);font-weight:600;font-size:7px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);opacity:.8;margin-top:1px}
 /* "Live" badge — distinguishes the few tappable, data-backed buildings from scenery. */
 .live{position:absolute;top:5px;right:7px;display:inline-flex;align-items:center;gap:3px;
   font-family:var(--font-mono);font-weight:700;font-size:6.5px;line-height:1;letter-spacing:.11em;
