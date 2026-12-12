@@ -167,7 +167,7 @@ export function StudiiApp() {
   // device frame, so first paint always shows the app is doing something.
   if (loading) {
     return (
-      <div ref={deviceRef} className={styles.device}>
+      <div className={styles.device}>
         <div className={styles.loading}>
           <BookMark size={52} className={styles.loadingLogo} />
           <div className={styles.loadingMark}>Stud<i>ii</i></div>
@@ -286,7 +286,7 @@ export function StudiiApp() {
   const activeBusy = activeRoom ? day.find((r) => r.roomId === activeRoom)?.busy ?? [] : [];
 
   return (
-    <div ref={deviceRef} className={`${styles.device} ${view === "detail" ? styles.showDetail : ""}`}>
+    <div className={`${styles.device} ${view === "detail" ? styles.showDetail : ""}`}>
       <div className={styles.screens}>
         <section className={`${styles.screen} ${styles.mapScreen}`}>
           {/* Non-scrolling flex column: the map stays pinned + fully visible at any
