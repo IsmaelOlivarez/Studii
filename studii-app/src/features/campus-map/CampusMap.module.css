@@ -136,8 +136,8 @@
    two recessed plaza blocks, framed by named streets + avenues. Keeps the shared paper
    theme (base `.cb`) — only the LAYOUT is bespoke. Scoped under `.east`. ── */
 .east{--bo:color-mix(in srgb,var(--campus-building) 48%,var(--card))} /* opaque hairline for clipped outlines */
-/* show + wrap the footprint labels (same treatment as the Barnard plan) */
-.east .cb{color:var(--ink);white-space:normal;line-height:1.12;font-size:10px;letter-spacing:-.01em;padding:3px 6px}
+/* decorative (non-library) footprints stay BLANK like the Morningside map — only the live
+   library heroes (Lehman / Social Work) carry names; base `.cb` keeps its transparent label. */
 /* the ground the footprints sit on → the same teal-green quad + faint 26px grid as the
    Morningside map, so all three campuses share one ground treatment */
 .eplaza{position:absolute;z-index:1;border-radius:14px;overflow:hidden;
@@ -174,9 +174,8 @@
 .bfield{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;
   text-align:center;font-family:var(--font-ui);font-weight:700;font-size:12px;line-height:1.14;
   letter-spacing:-.01em;color:color-mix(in srgb,var(--free) 50%,var(--ink))}
-/* keep the CU muted fill/hairline (base `.cb`/`.lt`) — only make the label legible + wrap */
-.barnard .cb{color:var(--ink);white-space:normal;line-height:1.12;font-size:10px;
-  letter-spacing:-.01em;padding:3px 6px}
+/* decorative (non-library) footprints stay BLANK like the Morningside map — only the live
+   library hero (Milstein) carries a name; base `.cb` keeps its transparent label. */
 /* Diana's sloped NW face clips the inset hairline off that edge, so paint its outline with
    a 1px drop-shadow halo that follows the whole silhouette. */
 .barnard .diana{box-shadow:none;
