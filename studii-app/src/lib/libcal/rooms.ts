@@ -151,9 +151,7 @@ export const LIBRARY_LIDS = {
   socialWork: 14878,
 } as const;
 
-// NOTE: SOCIAL_WORK temporarily removed from the map — placement is off and a
-// layout pass is pending. Re-add SOCIAL_WORK to this array to restore it.
-export const LIBRARIES: Library[] = [BUTLER, URIS, SCIENCE_ENG, LEHMAN, MILSTEIN];
+export const LIBRARIES: Library[] = [BUTLER, URIS, SCIENCE_ENG, LEHMAN, MILSTEIN, SOCIAL_WORK];
 
 export const getLibrary = (slug: string): Library | undefined =>
   LIBRARIES.find((l) => l.slug === slug);

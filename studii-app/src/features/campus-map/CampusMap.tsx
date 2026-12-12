@@ -91,12 +91,19 @@ const PLACEMENT: Record<
   // beacon beside the "Live" badge, with the building name as a subtitle under "Lehman".
   lehman: {
     hero: { left: "18%", top: "7%", width: "38%", height: "16%" },
-    ring: { left: "53%", top: "9%" }, // top-right beacon; the "Live" badge moves left (CSS)
+    ring: { left: "51%", top: "9%" }, // top-right beacon; the "Live" badge moves left (CSS)
     motif: "book",
     sub: "International Affairs",
   },
-  // Social Work (CSSW) is at 121st–122nd — NORTH of this 116th–118th frame — so it has no
-  // placement on the East Campus plan for now (its hero + card are omitted here).
+  // Social Work (CSSW) — a gabled "house" silhouette hero capping the TOP of the East Campus
+  // residence block (its real spot is north of this frame; here it sits on top of the
+  // residence). The count ring beacons the gable peak; book-spines motif; the name wraps in
+  // the wide house body below the gable.
+  "social-work": {
+    hero: { left: "61%", top: "5%", width: "20%", height: "23%" },
+    ring: { left: "71%", top: "9%" }, // beacon capping the gable peak (clear of W 118th St)
+    motif: "book",
+  },
   // Milstein — on the BARNARD map, the Milstein Center for Teaching & Learning: a TALL
   // block in the left-center column (its real spot, below Altschul and above Barnard
   // Hall), with Futter Field alongside it on the Broadway side. Ring caps the top-center

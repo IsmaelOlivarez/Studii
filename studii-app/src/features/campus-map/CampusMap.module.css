@@ -223,6 +223,17 @@
 /* Short name stacked UPRIGHT down the slab — each letter its own line, facing the viewer. */
 .nmV{display:flex;flex-direction:column;align-items:center;gap:0;
   font-family:var(--font-display);font-weight:600;font-size:15px;line-height:1.04;color:var(--ink)}
+/* Social Work — a gabled "house" silhouette capping the East Campus residence. A live hero
+   in the cream paper palette; the clip-path cuts the card border + accent ring + shadow, so
+   the hairline outline and a soft drop shadow are repainted with drop-shadow filters (a
+   stroke). Content sits low (flex-end) in the wide body, clear of the narrow gable. */
+.social-work{clip-path:polygon(0 40%,50% 0,100% 40%,100% 100%,0 100%);
+  border-radius:0;box-shadow:none;justify-content:flex-end;padding-bottom:6px;
+  filter:drop-shadow(1.4px 0 0 var(--accent)) drop-shadow(-1.4px 0 0 var(--accent))
+         drop-shadow(0 1.4px 0 var(--accent)) drop-shadow(0 -1.4px 0 var(--accent))
+         drop-shadow(0 4px 5px rgba(var(--shadow),.24))}
+/* the "Live" badge drops into the top of the body (the gable is too narrow for it), centered */
+.east .social-work .live{top:40%;left:50%;right:auto;transform:translateX(-50%)}
 /* small building subtitle under a hero name (e.g. Lehman → "International Affairs") */
 .sub{font-family:var(--font-mono);font-weight:600;font-size:7px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);opacity:.8;margin-top:1px}
 /* "Live" badge — distinguishes the few tappable, data-backed buildings from scenery. */
