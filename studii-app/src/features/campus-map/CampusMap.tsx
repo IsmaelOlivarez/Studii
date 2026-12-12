@@ -226,7 +226,7 @@ export function CampusMap({
                     d="M58.9 12.1 L87.1 37.9 Q96 46 96 58 L96 116 Q96 128 84 128 L16 128 Q4 128 4 116 L4 58 Q4 46 12.9 37.9 L41.1 12.1 Q50 4 58.9 12.1 Z"
                     fill="url(#swHouseFill)"
                     stroke="var(--accent)"
-                    strokeWidth="5"
+                    strokeWidth="4"
                     strokeLinejoin="round"
                   />
                 </svg>
