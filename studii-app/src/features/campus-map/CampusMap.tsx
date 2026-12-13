@@ -69,12 +69,12 @@ const PLACEMENT: Record<
 > = {
   butler: {
     hero: { left: "28%", top: "85%", width: "44%", height: "14%" },
-    ring: { left: "50%", top: "85.5%" },
+    ring: { left: "50%", top: "82.5%" },
     motif: "pillars",
   },
   uris: {
     hero: { left: "34%", top: "24%", width: "32%", height: "13%" },
-    ring: { left: "50%", top: "24.5%" },
+    ring: { left: "50%", top: "21.5%" },
     motif: "dome",
   },
   // NoCo (Northwest Corner Building): a thin VERTICAL slab in the top-left corner, kept
@@ -82,7 +82,7 @@ const PLACEMENT: Record<
   // the count ring caps the top as a live beacon.
   "science-eng": {
     hero: { left: "2.5%", top: "3%", width: "12%", height: "22%" },
-    ring: { left: "17.5%", top: "14%" }, // just right of the slab, vertically centered
+    ring: { left: "20.5%", top: "14%" }, // just right of the slab, vertically centered
     motif: "tower",
     tall: true,
   },
@@ -92,9 +92,8 @@ const PLACEMENT: Record<
   // beacon beside the "Live" badge, with the building name as a subtitle under "Lehman".
   lehman: {
     hero: { left: "18%", top: "7%", width: "38%", height: "16%" },
-    ring: { left: "37%", top: "27%" }, // bottom-center pin hanging below the card (clear of the subtitle)
+    ring: { left: "37%", top: "27%" }, // bottom-center pin hanging below the card
     motif: "book",
-    sub: "International Affairs",
   },
   // Social Work (CSSW) — a gabled "house" silhouette hero capping the TOP of the East Campus
   // residence block (its real spot is north of this frame; here it sits on top of the
@@ -113,7 +112,7 @@ const PLACEMENT: Record<
   // on Milstein's 2nd–4th floors).
   milstein: {
     hero: { left: "11%", top: "38%", width: "28%", height: "19%" },
-    ring: { left: "25%", top: "38.5%" }, // top-center beacon so the name shows below
+    ring: { left: "25%", top: "35.5%" }, // top-center beacon so the name shows below
     motif: "book",
   },
 };
@@ -204,12 +203,16 @@ export function CampusMap({
           >
             {place.tall ? (
               // A thin vertical slab (NoCo): the short name stacked UPRIGHT, each letter
-              // facing the viewer; the pulsing ring that caps it is the live cue.
-              <span className={B.nmV}>
-                {library.shortName.split("").map((ch, i) => (
-                  <span key={i}>{ch}</span>
-                ))}
-              </span>
+              // facing the viewer. Carries the same "Live" badge as the other heroes (at the
+              // foot of the slab) so every live library is labelled, not just the wide cards.
+              <>
+                {!pending && <span className={B.live}><i />Live</span>}
+                <span className={B.nmV}>
+                  {library.shortName.split("").map((ch, i) => (
+                    <span key={i}>{ch}</span>
+                  ))}
+                </span>
+              </>
             ) : place.shape === "house" ? (
               // A rounded "house" silhouette (Social Work), drawn as an SVG so the corners
               // round cleanly and the accent stroke stays even — the clipped-div version

@@ -240,6 +240,9 @@
 .east .social-work .live{top:29%;left:50%;right:auto;transform:translateX(-50%)}
 /* small building subtitle under a hero name (e.g. Lehman → "International Affairs") */
 .sub{font-family:var(--font-mono);font-weight:600;font-size:7px;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);opacity:.8;margin-top:1px}
+/* NoCo's slab is thin and the ring caps its top-right, so its "Live" badge sits centered at
+   the FOOT of the slab (below the stacked name) instead of top-right. */
+.science-eng .live{top:auto;bottom:5px;left:50%;right:auto;transform:translateX(-50%)}
 /* "Live" badge — distinguishes the few tappable, data-backed buildings from scenery. */
 .live{position:absolute;top:5px;right:7px;display:inline-flex;align-items:center;gap:3px;
   font-family:var(--font-mono);font-weight:700;font-size:6.5px;line-height:1;letter-spacing:.11em;
