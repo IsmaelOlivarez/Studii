@@ -146,22 +146,38 @@ export function StudiiApp() {
     .slice(0, 5);
   const loading = dateKeys.length === 0;
 
-  // Uniform scale-to-fit: the whole UI is authored at a fixed 430×932 canvas, and we scale
-  // it as one unit to fill the device frame so every element (header, date picker, time
-  // bar, map, cards) resizes together — not just the map. `--k` = min(frameW/430, frameH/932).
+  // Uniform scale-to-fit: the whole UI is authored at a fixed 430-wide canvas, and we scale
+  // it as one unit so every element (header, date picker, time bar, map, cards) resizes
+  // together — not just the map.
+  //   • Mobile (full-bleed): scale by WIDTH (k = frameW/430) so the canvas always fills the
+  //     screen horizontally — no dead strip of paper squeezed against the right edge on
+  //     phones whose aspect isn't 430:932 — and make the canvas height dynamic
+  //     (--canvasH = frameH/k) so it fills vertically too; the map region flexes to absorb
+  //     the extra/less height. 430·k == frameW and (frameH/k)·k == frameH → fills exactly.
+  //   • Desktop (framed 430:932 mock): the frame already is 430:932, so scale by
+  //     min(frameW/430, frameH/932) with the authored 932px height and it fills perfectly.
   // Re-run when `loading` flips so the ref lands on the real device frame, not the loader.
   const deviceRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = deviceRef.current;
     if (!el) return;
     const apply = () => {
-      const k = Math.min(el.clientWidth / 430, el.clientHeight / 932);
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      const framed = window.matchMedia("(min-width: 480px)").matches;
+      const k = framed ? Math.min(w / 430, h / 932) : w / 430;
       el.style.setProperty("--k", k > 0 ? String(k) : "1");
+      el.style.setProperty("--canvasH", framed ? "932px" : `${h / (k || 1)}px`);
     };
     apply();
     const ro = new ResizeObserver(apply);
     ro.observe(el);
-    return () => ro.disconnect();
+    const mq = window.matchMedia("(min-width: 480px)");
+    mq.addEventListener("change", apply);
+    return () => {
+      ro.disconnect();
+      mq.removeEventListener("change", apply);
+    };
   }, [loading]);
 
   // Nothing has loaded yet (no snapshot at all) → an on-brand loader instead of a blank
