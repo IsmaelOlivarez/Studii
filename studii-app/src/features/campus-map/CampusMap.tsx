@@ -61,7 +61,7 @@ const PLACEMENT: Record<
   {
     hero: React.CSSProperties;
     ring: React.CSSProperties;
-    motif: "pillars" | "dome" | "tower" | "book";
+    motif?: "pillars" | "dome" | "tower" | "book"; // optional: a hero can carry no motif icon
     tall?: boolean;
     sub?: string; // optional small subtitle under the hero name (e.g. the building)
     shape?: "house"; // render as a rounded SVG "house" silhouette instead of a card
@@ -70,12 +70,10 @@ const PLACEMENT: Record<
   butler: {
     hero: { left: "28%", top: "85%", width: "44%", height: "14%" },
     ring: { left: "50%", top: "82.5%" },
-    motif: "pillars",
   },
   uris: {
     hero: { left: "34%", top: "24%", width: "32%", height: "13%" },
     ring: { left: "50%", top: "21.5%" },
-    motif: "dome",
   },
   // NoCo (Northwest Corner Building): a thin VERTICAL slab in the top-left corner, kept
   // SHORT (not a full-height tower). Its short name is stacked upright down the slab and
@@ -253,9 +251,9 @@ export function CampusMap({
                   <div className={B.dome} />
                 ) : place.motif === "book" ? (
                   <div className={B.book}><i /><i /><i /></div>
-                ) : (
+                ) : place.motif === "tower" ? (
                   <div className={B.tower}><i /><i /><i /></div>
-                )}
+                ) : null}
                 {/* A long name won't fit the small tile, so a library shows its short
                     name when the full one is long. */}
                 <div className={B.nm}>{library.name.length > 16 ? library.shortName : library.name}</div>
