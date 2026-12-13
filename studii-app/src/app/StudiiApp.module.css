@@ -1,28 +1,29 @@
 .device{
   position:relative;
-  /* Keep the phone's 430×932 aspect ratio and size the frame to fit the viewport, then
-     scale the whole UI inside it as one unit (`--k`, set from JS) — so every element
-     (header, date picker, time bar, map, cards) resizes together, not just the map.
-     box-sizing:content-box so the aspect-ratio governs the CONTENT box exactly (430:932),
-     not the border box — otherwise the 10px bezel skews the ratio and leaves a dead band
-     of blank paper at the bottom that clips the card list short. `.screens` is absolutely
-     positioned so its fixed 932px height can't stretch the frame past that aspect either. */
-  box-sizing:content-box;
-  width:min(100vw, 430px, calc(100dvh * 430 / 932));
-  aspect-ratio:430 / 932;
+  /* MOBILE: fill the whole screen edge-to-edge — no frame, no letterbox border. The fixed
+     430×932 UI canvas (`.screens`) is scaled by `--k` (set from JS) to fit, and the frame
+     background is --paper, so on any phone the screen reads as all-app, never a strip of the
+     body colour around the edge.
+     `overflow:clip` (NOT hidden): the 932px canvas is taller than the scaled frame, and a
+     `hidden` frame is still a scroll container — opening a popup (the room sheet) would
+     focus-scroll the whole UI up and leave it there; `clip` clips without ever scrolling. */
+  width:100vw;
+  height:100dvh;
   --k:1;
   background:var(--paper);
-  /* `clip`, NOT `hidden`: the 430×932 `.screens` canvas is taller than the scaled frame,
-     and an `overflow:hidden` frame is still a scroll container — so opening a popup (the
-     room sheet) would focus-scroll the whole UI up and leave it there. `clip` clips the
-     same (respecting the rounded corners) without ever becoming scrollable. */
   overflow:clip;display:flex;flex-direction:column;
-  box-shadow:0 40px 90px -20px rgba(var(--shadow),.55), 0 0 0 1px rgba(var(--shadow),.06);
 }
 @media(min-width:480px){
-  /* content-box width, so subtract the 20px bezel from the width + height budgets to keep
-     the whole frame (content + 10px border each side) inside 92dvh and the viewport. */
-  .device{width:min(100vw - 20px, 430px, calc((92dvh - 20px) * 430 / 932));
+  /* DESKTOP (and tablets): a framed phone mock instead of full-bleed — fit the 430:932
+     frame inside 92dvh and scale the canvas to fill it. box-sizing:content-box so the
+     aspect-ratio governs the CONTENT box exactly (430:932), not the border box (otherwise
+     the 10px bezel skews the ratio and leaves a dead band of paper at the bottom). Subtract
+     the 20px bezel from the width + height budgets so the bordered frame still fits 92dvh.
+     height:auto resets the mobile 100dvh so aspect-ratio can derive the height. */
+  .device{box-sizing:content-box;
+    width:min(100vw - 20px, 430px, calc((92dvh - 20px) * 430 / 932));
+    height:auto;
+    aspect-ratio:430 / 932;
     border-radius:44px;border:10px solid #16130d;
     box-shadow:0 50px 100px -25px rgba(0,0,0,.6), 0 0 0 11px #2a251c, inset 0 0 0 2px rgba(255,255,255,.04)}
 }
