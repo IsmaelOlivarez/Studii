@@ -144,10 +144,12 @@ export function StudiiApp() {
   ]
     .sort()
     .slice(0, 5);
+  const loading = dateKeys.length === 0;
 
   // Uniform scale-to-fit: the whole UI is authored at a fixed 430×932 canvas, and we scale
   // it as one unit to fill the device frame so every element (header, date picker, time
   // bar, map, cards) resizes together — not just the map. `--k` = min(frameW/430, frameH/932).
+  // Re-run when `loading` flips so the ref lands on the real device frame, not the loader.
   const deviceRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = deviceRef.current;
@@ -160,11 +162,11 @@ export function StudiiApp() {
     const ro = new ResizeObserver(apply);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [dateKeys.length === 0]);
+  }, [loading]);
 
   // Nothing has loaded yet (no snapshot at all) → an on-brand loader instead of a blank
   // device frame, so first paint always shows the app is doing something.
-  if (dateKeys.length === 0) {
+  if (loading) {
     return (
       <div ref={deviceRef} className={styles.device}>
         <div className={styles.loading}>
