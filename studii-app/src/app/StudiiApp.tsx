@@ -139,11 +139,18 @@ export function StudiiApp() {
   // days for some libraries (see normalize.ts), so a library can lack a date another has
   // — that's "no data" for it on that day, NOT free. A not-yet-loaded library simply
   // contributes nothing to the window until its snapshot arrives.
-  const dateKeys = [
+  //
+  // Anchor the window on TODAY: drop any date earlier than today before slicing. A stale
+  // snapshot (e.g. the poller stopped and the stored row still carries days from last week)
+  // would otherwise sort its past days first and shove "today" off the left of the strip.
+  // Only call ymd() when there are keys to filter — during the empty-snapshot prerender pass
+  // there are none, and reading current time (new Date) there trips Next's prerender guard.
+  const allDateKeys = [
     ...new Set(LIBRARIES.flatMap((l) => Object.keys(snapshots[l.slug]?.days ?? {}))),
-  ]
-    .sort()
-    .slice(0, 5);
+  ].sort();
+  const dateKeys = (
+    allDateKeys.length ? allDateKeys.filter((k) => k >= ymd(0)) : allDateKeys
+  ).slice(0, 5);
   const loading = dateKeys.length === 0;
 
   // Uniform scale-to-fit: the whole UI is authored at a fixed 430-wide canvas, and we scale
